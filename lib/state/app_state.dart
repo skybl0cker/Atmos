@@ -179,7 +179,7 @@ class AppState extends ChangeNotifier {
     error = null;
     notifyListeners();
     try {
-      final p = await _location.current();
+      final p = await _location.current(previous: selected);
       selectPlace(p);
     } catch (e) {
       error = _msg(e);

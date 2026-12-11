@@ -20,7 +20,13 @@ class LocationService {
   static bool isPlaceholderName(String name) =>
       name == placeholderName || _junkName.hasMatch(name.trim());
 
-  Future<Place> current() async {
+  /// [previous] is the last current-location place, when one is saved.
+  /// Under coarse-only permission Android fuzzes the fix by a few
+  /// kilometres, which can push a reverse-geocode across a community
+  /// boundary (e.g. Hardin Valley resolving as Knoxville). When the new
+  /// fix is within 5 km of [previous], keep its already-resolved name
+  /// instead of re-resolving; the weather point still uses the new fix.
+  Future<Place> current({Place? previous}) async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       throw Exception('Location services are turned off.');
     }
@@ -44,7 +50,20 @@ class LocationService {
     );
     // Resolve a real place name ("Hardin Valley, TN") so the home header,
     // notifications, and the home widget never read "My location".
-    final name = await resolvePlaceName(pos.latitude, pos.longitude);
+    final nearPrevious =
+        previous != null &&
+        previous.isCurrent &&
+        !isPlaceholderName(previous.name) &&
+        Geolocator.distanceBetween(
+              previous.lat,
+              previous.lon,
+              pos.latitude,
+              pos.longitude,
+            ) <
+            5000;
+    final name = nearPrevious
+        ? previous.name
+        : await resolvePlaceName(pos.latitude, pos.longitude);
     return Place(
       name: name,
       lat: pos.latitude,
