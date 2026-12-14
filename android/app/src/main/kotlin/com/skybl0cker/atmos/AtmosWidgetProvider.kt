@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -54,6 +55,7 @@ enum class WidgetSize(
 
 /** The looks offered in the style picker. */
 enum class WidgetStyle(val key: String, val label: String, val blurb: String) {
+    MATERIAL_YOU("material_you", "Material You", "Wallpaper colours and system type, Pixel-style"),
     WATERCOLOR("watercolor", "Watercolor", "The app's painting for the weather and time of day"),
     SKY("sky", "Sky", "A soft sky colour that changes with the conditions"),
     AUTO("auto", "Match the app", "Light by day, dark at night"),
@@ -64,7 +66,7 @@ enum class WidgetStyle(val key: String, val label: String, val blurb: String) {
     CLEAR_DARK("clear_dark", "Transparent, dark text", "No background, dark text for light wallpapers");
 
     companion object {
-        val DEFAULT = WATERCOLOR
+        val DEFAULT = MATERIAL_YOU
         fun of(key: String?): WidgetStyle = entries.firstOrNull { it.key == key } ?: DEFAULT
     }
 }
@@ -220,17 +222,18 @@ class AtmosWidgetProvider : AppWidgetProvider() {
             }
         }
 
-        private fun look(style: WidgetStyle, scene: String): Look {
+        private fun look(context: Context, style: WidgetStyle, scene: String): Look {
             val white = Color.WHITE
             val onArt = Color.parseColor("#E6FFFFFF")
             val rainOnArt = Color.parseColor("#D6ECFF")
             return when (style) {
+                WidgetStyle.MATERIAL_YOU -> materialLook(context)
                 WidgetStyle.WATERCOLOR ->
                     Look(R.drawable.widget_frame, true, false, white, onArt, rainOnArt, false)
                 WidgetStyle.SKY ->
                     Look(R.drawable.widget_frame, false, true, white, onArt, rainOnArt, false)
                 WidgetStyle.AUTO ->
-                    look(if (scene == "night") WidgetStyle.DARK else WidgetStyle.LIGHT, scene)
+                    look(context, if (scene == "night") WidgetStyle.DARK else WidgetStyle.LIGHT, scene)
                 WidgetStyle.LIGHT -> Look(
                     R.drawable.widget_frame_light, false, false,
                     INK, Color.parseColor("#7A7596"), Color.parseColor("#3D9BFF"), false,
@@ -249,6 +252,42 @@ class AtmosWidgetProvider : AppWidgetProvider() {
                     INK, Color.parseColor("#4A4560"), Color.parseColor("#1F7AE0"), false,
                 )
             }
+        }
+
+        /**
+         * Material 3 / Material You: tonal surface and on-surface text from
+         * the wallpaper palette on Android 12+, M3 baseline tones before
+         * that. Follows the system light/dark setting, like the Pixel
+         * clock widget.
+         */
+        private fun materialLook(context: Context): Look {
+            val night = context.resources.configuration.uiMode and
+                Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                fun c(id: Int) = context.getColor(id)
+                return if (night) Look(
+                    R.drawable.widget_frame_material, false, false,
+                    c(android.R.color.system_neutral1_50),
+                    c(android.R.color.system_neutral2_200),
+                    c(android.R.color.system_accent1_200),
+                    true,
+                ) else Look(
+                    R.drawable.widget_frame_material, false, false,
+                    c(android.R.color.system_neutral1_900),
+                    c(android.R.color.system_neutral2_700),
+                    c(android.R.color.system_accent1_600),
+                    false,
+                )
+            }
+            return if (night) Look(
+                R.drawable.widget_frame_material, false, false,
+                Color.parseColor("#E6E0E9"), Color.parseColor("#CAC4D0"),
+                Color.parseColor("#D0BCFF"), true,
+            ) else Look(
+                R.drawable.widget_frame_material, false, false,
+                Color.parseColor("#1D1B20"), Color.parseColor("#49454F"),
+                Color.parseColor("#6750A4"), false,
+            )
         }
 
         private fun sceneArt(scene: String, tall: Boolean): Int = when (scene) {
@@ -283,7 +322,7 @@ class AtmosWidgetProvider : AppWidgetProvider() {
         ): RemoteViews {
             val v = RemoteViews(context.packageName, size.layout)
             val scene = data.s("scene", "day")
-            val look = look(style, scene)
+            val look = look(context, style, scene)
             fun shown(on: Boolean) = if (on) View.VISIBLE else View.GONE
             fun text(id: Int, value: String, color: Int) {
                 v.setTextViewText(id, value)
