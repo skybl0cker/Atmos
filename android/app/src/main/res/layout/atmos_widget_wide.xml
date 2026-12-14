@@ -65,8 +65,8 @@
 
             <ImageView
                 android:id="@+id/icon"
-                android:layout_width="34dp"
-                android:layout_height="34dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
                 android:layout_marginStart="6dp"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
@@ -85,7 +85,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="68°"
-                android:textSize="46sp" />
+                android:textSize="40sp" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -143,15 +143,15 @@
 
                 <ImageView
                     android:id="@+id/hour0_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginTop="2dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/wx_sun_l" />
 
                 <TextView
                     android:id="@+id/hour0_temp"
+                    android:visibility="gone"
                     style="@style/WidgetText.Medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -177,15 +177,15 @@
 
                 <ImageView
                     android:id="@+id/hour1_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginTop="2dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/wx_sun_l" />
 
                 <TextView
                     android:id="@+id/hour1_temp"
+                    android:visibility="gone"
                     style="@style/WidgetText.Medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -211,15 +211,15 @@
 
                 <ImageView
                     android:id="@+id/hour2_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginTop="2dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/wx_partly_day_l" />
 
                 <TextView
                     android:id="@+id/hour2_temp"
+                    android:visibility="gone"
                     style="@style/WidgetText.Medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -245,15 +245,15 @@
 
                 <ImageView
                     android:id="@+id/hour3_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginTop="2dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/wx_partly_day_l" />
 
                 <TextView
                     android:id="@+id/hour3_temp"
+                    android:visibility="gone"
                     style="@style/WidgetText.Medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -279,15 +279,15 @@
 
                 <ImageView
                     android:id="@+id/hour4_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginTop="2dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/wx_moon_l" />
 
                 <TextView
                     android:id="@+id/hour4_temp"
+                    android:visibility="gone"
                     style="@style/WidgetText.Medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
