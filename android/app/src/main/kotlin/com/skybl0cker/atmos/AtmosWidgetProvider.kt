@@ -268,13 +268,13 @@ class AtmosWidgetProvider : AppWidgetProvider() {
                 return if (night) Look(
                     R.drawable.widget_frame_material, false, false,
                     c(android.R.color.system_neutral1_50),
-                    c(android.R.color.system_neutral2_200),
+                    c(android.R.color.system_accent2_200),
                     c(android.R.color.system_accent1_200),
                     true,
                 ) else Look(
                     R.drawable.widget_frame_material, false, false,
                     c(android.R.color.system_neutral1_900),
-                    c(android.R.color.system_neutral2_700),
+                    c(android.R.color.system_accent2_700),
                     c(android.R.color.system_accent1_600),
                     false,
                 )
